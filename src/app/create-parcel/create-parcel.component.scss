@@ -1,0 +1,279 @@
+.navbar {
+  background: linear-gradient(90deg, royalblue, #6a8cff) !important;
+  padding: 12px 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.navbar .navbar-brand {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+
+  img {
+    border: 2px solid #ffffff;
+    margin-right: 8px;
+  }
+
+  span {
+    font-weight: 900;
+    color: #ffffff;
+  }
+}
+
+.navbar .nav-link {
+  color: #eef1f7 !important;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+.navbar .nav-link:hover {
+  color: #ffffff !important;
+  text-shadow: 0px 0px 6px rgba(255, 255, 255, 0.8);
+}
+
+.page_background {
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+  overflow: hidden;
+
+  background: url('/images/createparcel.png') center / contain no-repeat;
+  background-color: #f2f6fb;
+}
+.page_background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: inherit;
+  filter: blur(8px);
+  transform: scale(1.1);
+
+  z-index: 0;
+}
+.page_background > * {
+  position: relative;
+  z-index: 1;
+}
+
+
+
+
+.container {
+  max-width: 650px;
+  margin-top: 50px;
+  padding: 40px;
+  background: linear-gradient(135deg, #e595f7, #70e0e8, #d8e4f1);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  animation: fadeIn 0.6s ease-in-out;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  font-family: inherit;
+  gap: 10px;
+  padding-inline: 2em;
+  padding-bottom: 0.4em;
+  background-color: #ffffff;
+  border-radius: 20px;
+}
+
+.form-heading {
+  text-align: center;
+  margin: 2em;
+  color: royalblue;
+  font-size: 1.2em;
+  background-color: transparent;
+  align-self: center;
+}
+
+.form-field {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  border-radius: 10px;
+  padding: 0.6em;
+  border: none;
+  outline: none;
+  background-color: #f3f4f6;
+  box-shadow: inset 2px 5px 10px rgba(0, 0, 0, 0.15);
+  color: #111827;
+}
+
+.input-field {
+  background: none;
+  border: none;
+  outline: none;
+  width: 100%;
+  color: #111827;
+  padding-inline: 1em;
+}
+
+.input-field::placeholder {
+  color: #6b7280;
+}
+
+.sendMessage-btn {
+  cursor: pointer;
+  margin-bottom: 3em;
+  padding: 1em;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background-color: royalblue;
+  color: white;
+  font-weight: bold;
+  outline: 1px solid royalblue;
+  transition: all ease-in-out 0.3s;
+}
+
+.sendMessage-btn:hover {
+  background-color: rgb(148, 172, 243);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: inset 2px 5px 10px rgba(0, 0, 0, 0.25);
+}
+
+.form-card1 {
+  background-image: linear-gradient(163deg, royalblue 0%, #6a8cff 100%);
+  border-radius: 22px;
+  transition: all 0.3s;
+}
+
+.form-card1:hover {
+  box-shadow: 0px 0px 30px 1px rgba(186, 47, 174, 0.4);
+}
+
+.form-card2 {
+  border-radius: 0;
+  transition: all 0.2s;
+  background-color: #ffffff;
+}
+
+.form-card2:hover {
+  transform: scale(0.98);
+  border-radius: 20px;
+}
+
+}
+
+
+.payment-card {
+  margin-top: 25px;
+  padding: 22px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f8fafc, #eef2ff);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  animation: slideUp 0.4s ease-in-out;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+
+.payment-card h4 {
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-bottom: 15px;
+}
+
+
+.payment-card hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #c7d2fe, transparent);
+  margin: 16px 0;
+}
+
+
+.payment-card label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  color: #1f2937;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+
+.payment-card input[type="checkbox"],
+.payment-card input[type="radio"] {
+  accent-color: #4f46e5;
+  transform: scale(1.15);
+  cursor: pointer;
+}
+
+
+.payment-card label input[type="radio"] + span {
+  margin-left: 6px;
+}
+
+.qr-box {
+  margin: 18px auto;
+  padding: 16px;
+  max-width: 220px;
+  border-radius: 16px;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  border: 1px dashed #6366f1;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.qr-box img {
+  max-width: 160px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.qr-box p {
+  margin: 0;
+  font-weight: 600;
+  color: #4f46e5;
+}
+
+
+.payment-card label:last-child {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #ecfdf5;
+  color: #065f46;
+  font-weight: 600;
+  border: 1px solid #6ee7b7;
+}
+
+
+.payment-card input:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

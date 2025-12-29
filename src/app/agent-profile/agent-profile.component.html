@@ -1,0 +1,91 @@
+<body class="agent-profile">
+  <div class="dashboard-container">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center" href="#">
+          <img src="/images/logo.jpg"
+               alt="LiveEasy Logo"
+               width="40" height="40"
+               class="me-2 rounded-circle" />
+          <span>LiveEasy</span>
+        </a>
+
+        <div class="collapse navbar-collapse justify-content-end">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="/dashboard">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/agent-badge">View Performance</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/agent-leave">Apply Leave</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" (click)="logout()">Logout</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+
+    <h3 class="text-center mb-4 mt-4">Update Agent Profile</h3>
+
+    <p class="text-center alert alert-success fw-semibold"
+       *ngIf="successMessage">
+      {{ successMessage }}
+    </p>
+
+    <p class="text-center alert alert-danger fw-semibold"
+       *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+
+    <div class="card profile-card mx-auto">
+
+
+      <div class="form-group mb-3">
+        <label class="form-label">Name</label>
+        <input class="form-control"
+               placeholder="Enter your name"
+               [(ngModel)]="profile.name" />
+      </div>
+
+      <div class="form-group mb-3">
+        <label class="form-label">Email</label>
+        <input class="form-control"
+               type="email"
+               placeholder="Enter your email"
+               [(ngModel)]="profile.email" />
+      </div>
+
+      <div class="form-group mb-4">
+        <label class="form-label">Mobile</label>
+        <input class="form-control"
+               placeholder="Enter mobile number"
+               [(ngModel)]="profile.mobile" />
+      </div>
+      <div class="form-group mb-3">
+  <label class="form-label">Current Password</label>
+  <input class="form-control"
+         type="password"
+         placeholder="Enter current password"
+         [(ngModel)]="profile.currentPassword" />
+</div>
+
+<div class="form-group mb-4">
+  <label class="form-label">New Password</label>
+  <input class="form-control"
+         type="password"
+         placeholder="Enter new password"
+         [(ngModel)]="profile.newPassword" />
+</div>
+
+
+      <button class="btn btn-primary w-100" (click)="updateProfile()">
+        Update Profile
+      </button>
+    </div>
+  </div>
+</body>

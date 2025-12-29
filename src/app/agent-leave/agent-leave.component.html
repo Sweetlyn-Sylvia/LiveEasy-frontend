@@ -1,0 +1,87 @@
+<div class="dashboard-container">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="/images/logo.jpg"
+           alt="LiveEasy Logo"
+           width="40" height="40"
+           class="me-2 rounded-circle" />
+      <span>LiveEasy</span>
+    </a>
+
+
+    <div class="collapse navbar-collapse justify-content-end">
+      <ul class="navbar-nav">
+ <li class="nav-item">
+          <a class="nav-link" href="/dashboard">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/create-parcel">Create Parcel</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="/view-parcel">View Parcels</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/update-status">Update Status</a>
+        </li>
+
+         <li class="nav-item">
+          <a class="nav-link" (click)="logout()">Logout</a>
+        </li>
+
+
+      </ul>
+    </div>
+  </div>
+</nav>
+<div class="leave-card">
+  <h2>Apply Leave</h2>
+  <div class = "applyLeave">
+
+
+    <label>Date</label>
+    <input
+  type="date"
+  [(ngModel)]="leaveDate">
+
+    <label>Reason</label>
+    <textarea [(ngModel)]="reason"></textarea>
+
+    <button (click)="applyLeave()">Apply Leave</button>
+
+    <hr>
+
+  </div>
+
+
+
+    <h3>Leave Status</h3>
+
+    <table>
+      <tr>
+        <th>Date</th>
+        <th>Reason</th>
+        <th>Status</th>
+      </tr>
+      <tr *ngFor="let l of leaves">
+        <td>{{ l.leaveDate | date }}</td>
+        <td>{{ l.reason }}</td>
+        <td>
+          <span class="status"
+            [ngClass]="{
+              approved: l.status === 'Approved',
+              rejected: l.status === 'Rejected',
+              pending: l.status === 'Pending'
+            }">
+            {{ l.status }}
+          </span>
+        </td>
+      </tr>
+    </table>
+
+  </div>
+</div>
+

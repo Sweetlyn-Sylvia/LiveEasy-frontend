@@ -1,0 +1,146 @@
+<div class="page_background">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="/images/logo.jpg"
+           alt="LiveEasy Logo"
+           width="40" height="40"
+           class="me-2 rounded-circle" />
+      <span>LiveEasy</span>
+    </a>
+
+
+    <div class="collapse navbar-collapse justify-content-end">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="/dashboard">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/view-parcel">View Parcels</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/update-status">Update Status</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="/agent-badge">View Performance</a>
+        </li>
+
+         <li class="nav-item">
+          <a class="nav-link" href="/agent-leave">Apply Leave</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<div class="container mt-5">
+
+<div class="form-card1">
+<div class="form-card2">
+
+<form (ngSubmit)="onSubmit(parcelForm)" #parcelForm="ngForm" class="form">
+
+  <p class="form-heading">CREATE PARCEL</p>
+
+  <div class="form-field">
+    <input class="input-field" type="text" name="SenderName"
+           [(ngModel)]="parcel.SenderName" placeholder="Sender Name" required>
+  </div>
+
+  <div class="form-field">
+    <input class="input-field" type="text" name="ReceievrName"
+           [(ngModel)]="parcel.ReceievrName" placeholder="Receiver Name" required>
+  </div>
+
+  <div class="form-field">
+    <textarea class="input-field" name="SenderAddress"
+              [(ngModel)]="parcel.SenderAddress"
+              placeholder="Sender Address" rows="2" required></textarea>
+  </div>
+
+  <div class="form-field">
+    <textarea class="input-field" name="ReceiverAddress"
+              [(ngModel)]="parcel.ReceiverAddress"
+              placeholder="Receiver Address" rows="2" required></textarea>
+  </div>
+
+  <div class="form-field">
+    <input class="input-field" type="text" name="ReceiverContactNumber"
+           [(ngModel)]="parcel.ReceiverContactNumber"
+           placeholder="Receiver Contact Number" required>
+  </div>
+
+
+  <div class="form-field">
+    <input class="input-field" type="number" name="Weight"
+           [(ngModel)]="parcel.Weight"
+           placeholder="Weight (kg)" required
+           (input)="calculateAmount()">
+  </div>
+
+  <div class="form-field">
+    <label><strong>Date:</strong></label>
+    <span>{{ currentDate }}</span>
+  </div>
+
+  <div class="form-field">
+    <label><strong>Agent ID:</strong></label>
+    <span>{{ agentID }}</span>
+  </div>
+
+
+  <div *ngIf="parcel.Weight > 0" class="payment-card">
+
+    <h4>Total Amount: ₹{{ deliveryAmount }}</h4>
+
+    <label>
+      <input type="checkbox"
+             [(ngModel)]="fastDelivery"
+             name="fastDelivery"
+             (change)="calculateAmount()">
+      Fast Delivery (+₹200)
+    </label>
+
+    <hr>
+
+    <label>
+      <input type="radio" value="QR" name="paymentMode"
+             [(ngModel)]="paymentMode">
+      QR Payment
+    </label>
+
+    <label>
+      <input type="radio" value="Cash" name="paymentMode"
+             [(ngModel)]="paymentMode">
+      Cash
+    </label>
+
+    <div *ngIf="paymentMode === 'QR'" class="qr-box">
+      <img src="/images/qr.jpeg" width="150">
+      <p>Scan to Pay</p>
+    </div>
+
+    <label>
+      <input type="checkbox"
+             [(ngModel)]="isPaid"
+             name="isPaid"
+             [disabled]="!paymentMode">
+      Payment Received
+    </label>
+
+  </div>
+
+  <!-- 🔹 CREATE BUTTON -->
+  <button type="submit"
+          class="sendMessage-btn"
+          [disabled]="!isPaid || !paymentMode">
+    Create Parcel
+  </button>
+
+</form>
+
+</div>
+</div>
+
+</div>
+</div>

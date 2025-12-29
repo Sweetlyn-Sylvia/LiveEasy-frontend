@@ -1,0 +1,71 @@
+<div class="page_background">
+
+  <!-- NAVBAR (UNCHANGED) -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="/images/logo.jpg" width="40" height="40" class="me-2 rounded-circle" />
+        <span>LiveEasy</span>
+      </a>
+
+      <div class="collapse navbar-collapse justify-content-end">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="/">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/supervisor-login">Supervisor Portal</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <div class="login-wrapper">
+       <div class="login-image">
+      <img src="/images/man.png" alt="Agent Login">
+    </div>
+
+
+    <div class="login-form">
+      <form class="form" (ngSubmit)="onLogin()" #loginForm="ngForm">
+
+        <p class="title">Agent Login</p>
+        <p class="message">Welcome back! Please login to your account.</p>
+
+        <label>
+          <input
+            class="input"
+            type="text"
+            name="AgentID"
+            [(ngModel)]="agent.AgentID"
+            required />
+          <span>Agent ID</span>
+        </label>
+
+        <label>
+          <input
+            class="input"
+            type="password"
+            name="password"
+            [(ngModel)]="agent.Password"
+            required />
+          <span>Password</span>
+        </label>
+
+        <button class="submit" type="submit">Login</button>
+
+        <p class="signin">
+          Don’t have an account?
+          <a routerLink="/signup">Sign Up</a>
+        </p>
+
+      </form>
+    </div>
+
+
+
+
+  </div>
+</div>

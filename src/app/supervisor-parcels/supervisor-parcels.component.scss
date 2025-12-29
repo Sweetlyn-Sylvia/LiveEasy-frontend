@@ -1,0 +1,247 @@
+
+.navbar {
+  background: linear-gradient(90deg, #0061ff, #4fa3ff) !important;
+  padding: 12px 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+  .navbar-brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    img {
+      border: 2px solid #fff;
+    }
+  }
+
+  .nav-link {
+    color: #eef1f7 !important;
+    font-weight: 500;
+    transition: 0.3s ease;
+
+    &:hover {
+      color: #ffffff !important;
+      text-shadow: 0px 0px 6px rgba(255, 255, 255, 0.8);
+    }
+  }
+}
+.page_background {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, #aae4f9, #fbfcfe, #66b2ff);
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+
+
+h2 {
+  color: #1a1a1a;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 2rem;
+  font-weight: 700;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+
+.d-flex {
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  .form-control {
+    min-width: 210px;
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: 2px solid #ccc;
+    background: linear-gradient(145deg, #f5f7fa, #e0e7ff);
+    font-weight: 500;
+    transition: all 0.3s ease;
+
+    &:focus {
+      border-color: #4fa3ff;
+      box-shadow: 0 0 10px rgba(79, 163, 255, 0.5);
+      background: linear-gradient(145deg, #ffffff, #d9e4ff);
+    }
+  }
+
+  button {
+    padding: 10px 25px;
+    font-weight: 600;
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, #0d6efd, #4fa3ff);
+    border: none;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(79, 163, 255, 0.4);
+      background: linear-gradient(135deg, #084298, #3399ff);
+    }
+  }
+}
+
+
+.card-list{
+  border-radius: 18px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  border: none;
+  background: linear-gradient(145deg, #ffffff, #f0f4ff);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.1),
+    inset 0 0 12px rgba(255, 255, 255, 0.3);
+
+  .card-img-top {
+    border-radius: 14px;
+    height: 180px;
+    object-fit: cover;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+
+  .card-body {
+    padding: 20px;
+    background: linear-gradient(135deg, #e8f0fe, #ffffff);
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+  }
+
+  h5 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #0d3c91;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+  }
+
+  button {
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 10px;
+    color: #fff;
+    background: linear-gradient(135deg, #0d6efd, #4fa3ff);
+    border: none;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(79, 163, 255, 0.4);
+      background: linear-gradient(135deg, #084298, #3399ff);
+    }
+  }
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow:
+      0 12px 25px rgba(0, 0, 0, 0.25),
+      inset 0 0 15px rgba(255, 255, 255, 0.25);
+
+    .card-img-top {
+      transform: scale(1.05);
+    }
+  }
+}
+
+
+.agent-list-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  backdrop-filter: blur(3px);
+  animation: fadeInBackdrop 0.3s ease;
+}
+
+.agent-list-card {
+  background: linear-gradient(145deg, #ffffff, #e8f0fe);
+  padding: 25px;
+  width: 420px;
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+  animation: fadeInCard 0.35s ease;
+
+  h4 {
+    color: #0d3c91;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  table {
+    width: 100%;
+    border-radius: 10px;
+    border-collapse: collapse;
+
+    th, td {
+      padding: 10px 12px;
+      text-align: center;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+
+    th {
+      background: linear-gradient(135deg, #0d6efd, #4fa3ff);
+      color: #fff;
+    }
+
+    tbody tr:hover {
+      background: rgba(79, 163, 255, 0.1);
+    }
+  }
+
+  button {
+    margin-top: 15px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #dc3545, #ff5c5c);
+    color: #fff;
+    font-weight: 600;
+    padding: 10px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+    }
+  }
+}
+
+
+@keyframes fadeInBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInCard {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+@media(max-width: 768px) {
+  .d-flex {
+    flex-direction: column;
+    gap: 12px;
+
+    .form-control {
+      width: 100%;
+    }
+  }
+
+  .card-img-top {
+    height: 160px;
+  }
+
+  .agent-list-card {
+    width: 90%;
+  }
+}

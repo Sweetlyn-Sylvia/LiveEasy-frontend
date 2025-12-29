@@ -1,0 +1,123 @@
+<div class="page_background">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="/images/logo.jpg"
+             alt="LiveEasy Logo"
+             width="40"
+             height="40"
+             class="me-2 rounded-circle" />
+        <span>LiveEasy</span>
+      </a>
+
+      <div class="collapse navbar-collapse justify-content-end">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="/supervisor-dashboard">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/supervisor-parcels">Parcel Management</a></li>
+          <li class="nav-item"><a class="nav-link" href="/agent-performance">Agent Performance</a></li>
+          <li class="nav-item"><a class="nav-link" href="/supervisor-leave">Leave Requests</a></li>
+          <li class="nav-item"><a class="nav-link" (click)="logout()">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+<div class="report-container">
+
+
+  <img
+    src="/images/report.png"
+    alt="Report Generation"
+    class="report-image"
+  />
+
+  <h1>REPORT GENERATION</h1>
+
+  <button (click)="downloadReport('daily')">DAILY REPORT</button>
+  <button (click)="downloadReport('delivered')">DELIVERED REPORT</button>
+  <button (click)="downloadReport('pending')">PENDING REPORT</button>
+  <button (click)="openRangePopup()">DATE RANGE REPORT</button>
+  <button (click)="openAgentPopup()">AGENT REPORT</button>
+  <button (click)="openEarningsPopup()">EARNINGS REPORT</button>
+
+</div>
+
+
+
+  <div *ngIf="showRange" class="modal-backdrop">
+    <div class="modal-box">
+      <h4>Date Range Report</h4>
+      <label>Start Date</label>
+      <input type="date" [(ngModel)]="startDate">
+      <label>End Date</label>
+      <input type="date" [(ngModel)]="endDate">
+      <div class="modal-buttons">
+        <button (click)="closeRangePopup()">Cancel</button>
+        <button (click)="downloadRangeReport()">Generate</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div *ngIf="showAgent" class="modal-backdrop">
+    <div class="modal-box">
+      <h4>Agent-wise Report</h4>
+      <label>Select Agent</label>
+      <select [(ngModel)]="selectedAgent">
+        <option *ngFor="let a of agents" [value]="a.agentID">
+          {{ a.name }} ({{ a.agentID }})
+        </option>
+      </select>
+      <div class="modal-buttons">
+        <button (click)="closeAgentPopup()">Cancel</button>
+        <button (click)="downloadAgentReport()">Next</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div *ngIf="showAgentOption" class="modal-backdrop">
+    <div class="modal-box">
+      <h4>Agent Report Options</h4>
+
+      <label>
+        <input type="radio" name="agentOption" [(ngModel)]="agentOption" value="all"> All
+      </label>
+      <label>
+        <input type="radio" name="agentOption" [(ngModel)]="agentOption" value="range"> Range
+      </label>
+
+      <div *ngIf="agentOption === 'range'">
+        <label>Start Date</label>
+        <input type="date" [(ngModel)]="startDate">
+        <label>End Date</label>
+        <input type="date" [(ngModel)]="endDate">
+      </div>
+
+      <div class="modal-buttons">
+        <button (click)="closeAgentOptionPopup()">Cancel</button>
+        <button (click)="downloadAgentOptionReport()">Generate</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div *ngIf="showEarnings" class="modal-backdrop">
+    <div class="modal-box">
+      <h4>Earnings Report</h4>
+
+      <label>Start Date</label>
+      <input type="date" [(ngModel)]="startDate">
+
+      <label>End Date</label>
+      <input type="date" [(ngModel)]="endDate">
+
+      <div class="modal-buttons">
+        <button (click)="closeEarningsPopup()">Cancel</button>
+        <button (click)="downloadEarningsReport()">Generate</button>
+      </div>
+    </div>
+  </div>
+</div>

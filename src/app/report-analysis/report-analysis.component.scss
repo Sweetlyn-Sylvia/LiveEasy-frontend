@@ -1,0 +1,228 @@
+
+.navbar {
+  background: linear-gradient(90deg, #0061ff, #4fa3ff) !important;
+  padding: 12px 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+  .navbar-brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    img {
+      border: 2px solid #fff;
+    }
+  }
+
+  .nav-link {
+    color: #eef1f7 !important;
+    font-weight: 500;
+    transition: 0.3s ease;
+
+    &:hover {
+      color: #ffffff !important;
+      text-shadow: 0px 0px 6px rgba(255, 255, 255, 0.8);
+    }
+  }
+}
+.page_background {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(0, 97, 255, 0.45),
+      rgba(79, 163, 255, 0.35),
+      rgba(170, 228, 249, 0.25)
+    ),
+    url("/images/reports.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+
+.report-container {
+  max-width: 650px;
+  margin: 60px auto;
+  padding: 45px 35px;
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border-radius: 22px;
+  box-shadow: 0px 12px 30px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 18px 40px rgba(0, 0, 0, 0.25);
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #0a0a0a;
+    letter-spacing: 1.5px;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  button {
+    width: 250px;
+    padding: 14px 20px;
+    margin: 12px;
+    border: none;
+    border-radius: 14px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: #fff;
+    gap: 20px;
+
+    background: linear-gradient(135deg, #032e58, #39a7ff);
+    box-shadow: 0px 6px 18px rgba(0, 122, 255, 0.25);
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: linear-gradient(135deg, #0055d4, #2b89e4);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0px 8px 28px rgba(0, 122, 255, 0.35);
+    }
+
+    &:active {
+      transform: translateY(1px);
+      box-shadow: 0px 4px 14px rgba(0, 122, 255, 0.25);
+    }
+  }
+}
+
+
+@media (max-width: 768px) {
+  .report-container {
+    width: 90%;
+    padding: 30px 20px;
+  }
+
+  .report-container button {
+    width: 100%;
+  }
+}
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-box {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  padding: 30px 25px;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  width: 400px;
+  max-width: 90%;
+  text-align: center;
+  animation: slideDown 0.3s ease-out;
+
+  h4 {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: #0a0a0a;
+    letter-spacing: 0.5px;
+  }
+
+  label {
+    display: block;
+    text-align: left;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  input[type="date"],
+  select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.2s ease;
+
+    &:focus {
+      border-color: #39a7ff;
+      box-shadow: 0 0 8px rgba(57, 167, 255, 0.4);
+    }
+  }
+
+  .modal-buttons {
+    display: flex;
+    justify-content: space-between;
+
+    button {
+      flex: 1;
+      margin: 0 5px;
+      padding: 10px 0;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      border: none;
+      background: linear-gradient(135deg, #032e58, #39a7ff);
+      box-shadow: 0px 6px 18px rgba(0, 122, 255, 0.25);
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: linear-gradient(135deg, #0055d4, #2b89e4);
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0px 8px 28px rgba(0, 122, 255, 0.35);
+      }
+
+      &:active {
+        transform: translateY(1px);
+        box-shadow: 0px 4px 14px rgba(0, 122, 255, 0.25);
+      }
+    }
+  }
+}
+
+@keyframes slideDown {
+  0% {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.report-image {
+  width: 160px;
+  margin-bottom: 25px;
+  animation: floatReport 3s ease-in-out infinite;
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,0.25));
+}
+
+@keyframes floatReport {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}

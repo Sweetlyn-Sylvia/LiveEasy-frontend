@@ -1,0 +1,34 @@
+
+<div class="bot-launcher" (click)="toggleChat()" *ngIf="!isOpen">
+  🤖
+  <span class="bot-tooltip">Hi! I’m LiveEasy Agent Bot</span>
+</div>
+
+
+<div class="chat-container" *ngIf="isOpen">
+  <div class="chat-header">
+    <span>🤖 LiveEasy AI Agent Bot</span>
+    <button class="close-btn" (click)="toggleChat()">✖</button>
+  </div>
+
+  <div class="chat-box">
+    <div *ngFor="let msg of chatHistory"
+         [ngClass]="msg.sender === 'Agent' ? 'agent-msg' : 'bot-msg'">
+      <b>{{ msg.sender }}:</b>
+      <div class="msg-text">{{ msg.message }}</div>
+    </div>
+
+    <div *ngIf="isLoading" class="loading">
+      Bot is typing...
+    </div>
+  </div>
+
+  <form (ngSubmit)="sendMessage()" class="input-form">
+    <input
+      [(ngModel)]="userMessage"
+      name="message"
+      placeholder="Type your message..."
+      required />
+    <button type="submit">Send</button>
+  </form>
+</div>

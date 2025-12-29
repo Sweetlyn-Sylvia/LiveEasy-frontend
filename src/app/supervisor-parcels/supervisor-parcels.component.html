@@ -1,0 +1,101 @@
+<div class="page_background">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="/images/logo.jpg"
+           alt="LiveEasy Logo"
+           width="40" height="40"
+           class="me-2 rounded-circle" />
+      <span>LiveEasy</span>
+    </a>
+
+
+    <div class="collapse navbar-collapse justify-content-end">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="/supervisor-dashboard">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/agent-performance">Agent Performance</a>
+        </li>
+          <li class="nav-item">
+          <a class="nav-link" href="/supervisor-report">Report Generation</a>
+        </li>
+       
+          <li class="nav-item">
+          <a class="nav-link" href="/supervisor-leave">Leave Requests</a>
+        </li>
+         <li class="nav-item">
+           <a class="nav-link" (click)="logout()">Logout</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <h2 class="text-center fw-bold">PARCEL MANAGEMENT</h2>
+
+  <div class="d-flex justify-content-center gap-3 mt-4 flex-wrap">
+
+    <div>
+      <select [(ngModel)]="filters.status" class="form-control">
+        <option value="">-- Select Parcel Status --</option>
+        <option value="Picked Up">Picked Up</option>
+        <option value="In Transit">In Transit</option>
+        <option value="Delivered">Delivered</option>
+      </select>
+    </div>
+
+    <div>
+      <input [(ngModel)]="filters.agentId" placeholder="Agent ID" class="form-control" />
+    </div>
+
+    <div>
+      <input [(ngModel)]="filters.deliveryDate" type="date" class="form-control" />
+    </div>
+
+    <button class="btn btn-primary" (click)="loadParcels()">Search</button>
+     <button class="btn btn-primary" (click)="openAgentList()">Agent List</button>
+  </div>
+
+  <div class="row mt-5">
+    <div *ngFor="let parcel of parcels" class="col-md-4 mb-4">
+      <div class="card-list text-center shadow-sm">
+        <img src="https://plus.unsplash.com/premium_photo-1681488229881-d733064c22cf?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fHBhcmNlbHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=600"
+             class="card-img-top p-2" alt="Parcel" />
+        <div class="card-body">
+          <h5 class="card-title">{{ parcel.parcelID }}</h5>
+          <button class="btn btn-primary" (click)="viewParcel(parcel.parcelID)">View</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div class="agent-list-popup" *ngIf="showAgentList">
+  <div class="agent-list-card">
+    <h4 class="mb-3 text-center">Available Agents</h4>
+
+    <table class="table table-bordered table-striped bg-white">
+      <thead>
+        <tr>
+          <th>Agent ID</th>
+          <th>Name</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let a of agentList">
+          <td>{{ a.agentID }}</td>
+          <td>{{ a.name }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <button class="btn btn-danger w-100 mt-2" (click)="showAgentList = false">Close</button>
+  </div>
+</div>
+
+</div>
+</div>

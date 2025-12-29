@@ -1,0 +1,118 @@
+<div class="page_background">
+<nav class="navbar navbar-expand-lg navbar-dark ">
+  <div class="container-fluid">
+
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="/images/logo.jpg"
+           alt="LiveEasy Logo"
+           width="40" height="40"
+           class="me-2 rounded-circle" />
+      <span>LiveEasy</span>
+    </a>
+
+
+    <div class="collapse navbar-collapse justify-content-end">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/supervisor-login">Supervisor Portal</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<div class="signup-container">
+
+
+  <div class="right-panel">
+    <div class="form-card">
+
+
+
+
+<form class="form" (ngSubmit)="onSubmit(signupForm)" #signupForm="ngForm">
+
+  <p class="title">Agent Register</p>
+  <p class="message">Signup now and get full access to our app.</p>
+
+
+  <label>
+    <input
+      class="input"
+      type="text"
+      name="name"
+      [(ngModel)]="agent.name"
+      required
+    />
+    <span>Name</span>
+  </label>
+
+
+  <label>
+    <input
+      class="input"
+      type="email"
+      name="email"
+      [(ngModel)]="agent.email"
+      required
+    />
+    <span>Email</span>
+  </label>
+
+
+  <label>
+    <input
+      class="input"
+      type="text"
+      name="mobile"
+      [(ngModel)]="agent.mobile"
+      required
+    />
+    <span>Mobile</span>
+  </label>
+
+
+  <label>
+    <input
+      class="input"
+      type="password"
+      name="password"
+      [(ngModel)]="agent.password"
+      required
+    />
+    <span>Password</span>
+  </label>
+
+  <p class="password-rules">
+    Password must be 8+ chars with uppercase, lowercase, number & special character.
+  </p>
+
+
+  <label>
+    <input
+      class="input"
+      type="password"
+      name="confirmPassword"
+      [(ngModel)]="agent.confirmPassword"
+      required
+    />
+    <span>Confirm password</span>
+  </label>
+
+
+  <button class="submit" type="submit">Submit</button>
+
+
+  <p class="signin">
+    Already have an account ?
+    <a routerLink="/login">Signin</a>
+  </p>
+
+</form>
+
+    </div>
+  </div>
+</div>
+</div>

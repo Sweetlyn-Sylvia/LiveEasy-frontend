@@ -1,1 +1,391 @@
-/* You can add global styles to this file, and also import other style files */
+body.dark-mode .navbar {
+  background: linear-gradient(90deg, #1e293b, #0f172a) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+body.dark-mode .navbar .navbar-brand span {
+  color: #f8fafc !important;
+}
+
+
+body.dark-mode .navbar img {
+  border: 2px solid #f8fafc;
+}
+
+
+body.dark-mode .navbar .nav-link {
+  color: #e5e7eb !important;
+  font-weight: 500;
+}
+
+
+body.dark-mode .navbar .nav-link:hover {
+  color: #38bdf8 !important;
+  text-shadow: none;
+}
+
+
+body.dark-mode .theme-toggle {
+  background: #f8f9fe;
+  color: #b8bec4;
+  border: 1px solid #334155;
+}
+
+
+
+
+
+body.dark-mode .dashboard-container,
+body.dark-mode .page_background {
+  background: linear-gradient(135deg, #2e51f1, #5370f1cc, #051147) !important;
+  color: #e5e7eb;
+}
+
+
+
+
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5 {
+  color: #f8fafc !important;
+}
+
+
+body.dark-mode label,
+
+body.dark-mode small,
+body.dark-mode td,
+body.dark-mode p {
+  color: #e5e7eb !important;
+}
+body.dark-mode .performance-card{
+  background: linear-gradient(145deg, #131414, #90b1fd) !important;
+}
+body.dark-mode .route-timeline .step-content {
+  background: linear-gradient(145deg, #f8fafc, #e5e7eb) !important;
+  border: 1px solid #334155;
+}
+
+
+body.dark-mode .route-timeline .step-content h6 {
+  color: #020617 !important;
+  font-weight: 700;
+}
+
+
+body.dark-mode .route-timeline .step-content p {
+  color: #020617 !important;
+  font-size: 0.95rem;
+}
+body.dark-mode .card,
+
+body.dark-mode .leave-card,
+
+body.dark-mode .performance-box,
+body.dark-mode .parcel-card,
+body.dark-mode .modal-content,
+body.dark-mode .container {
+  background: linear-gradient(145deg, #08327f, #629090) !important;
+  color: #f1f5f9 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+body.dark-mode .status-container{
+ background: linear-gradient(145deg, #02034e, #c7eaef) !important;
+
+}
+
+
+body.dark-mode .badge {
+  opacity: 0.95;
+}
+
+body.dark-mode .approved {
+  background: #14532d;
+  color: #bbf7d0;
+}
+
+body.dark-mode .rejected {
+  background: #7f1d1d;
+  color: #fecaca;
+}
+
+body.dark-mode .pending {
+  background: #78350f;
+  color: #fde68a;
+}
+
+
+body.dark-mode table {
+  background: #020617 !important;
+  color: #00040a;
+  border-color: #334155;
+}
+
+body.dark-mode thead {
+  background: #020617 !important;
+}
+
+body.dark-mode th {
+  background: #020617 !important;
+  color: #f8fafc !important;
+  border-color: #334155;
+}
+
+body.dark-mode table,
+body.dark-mode td {
+    background: #f1f2f9 !important;
+    color: #090909 !important;
+    border-color: #334155;
+}
+
+body.dark-mode tbody tr:hover {
+  background: #0f172a !important;
+}
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background: #ebedf6 !important;
+  color: #0e0e0e !important;
+  border: 1px solid #334155;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #94a3b8;
+}
+
+
+body.dark-mode .btn,
+body.dark-mode button {
+  background: linear-gradient(45deg, #50a3f7, #c5d2e3) !important;
+  color: black !important;
+  border: 2px solid black;
+}
+
+body.dark-mode .btn:hover,
+body.dark-mode button:hover {
+  background: linear-gradient(45deg, #334155, #475569) !important;
+  border: 2px solid black;
+  color: white;
+}
+
+
+body.dark-mode a {
+  color: #93c5fd !important;
+}
+
+body.dark-mode a:hover {
+  color: #bfdbfe !important;
+}
+
+
+body.dark-mode .modal {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+
+body.dark-mode .profile-card {
+  max-width: 480px;
+
+  padding: 30 px;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  background: linear-gradient(145deg, #0b1a75, #020203) !important; /* Slight gradient for depth */
+}
+
+
+body.dark-mode .profile-card input,
+body.dark-mode .profile-card textarea {
+  background: #e3e3ec !important;
+  color: #0d0d0d !important;
+  border: 1px solid #334155;
+}
+
+
+body.dark-mode .profile-card .btn-primary {
+  background: linear-gradient(45deg, #f2f5f9, #334155) !important;
+  color: #131313 !important;
+  width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+}
+
+body.dark-mode .profile-card .btn-primary:hover {
+  background: linear-gradient(45deg, #334155, #475569) !important;
+}
+body.dark-mode .performance-box h5,
+ body.dark-mode .performance-box p,
+  body.dark-mode .performance-box span {
+    color: black !important;
+  }
+body.dark-mode .form-card1 .form-heading {
+  color: #00040a !important;
+}
+
+body.dark-mode .form-card1 .form-field label,
+body.dark-mode .form-card1 .form-field span {
+  color: #00040a !important;
+}
+/* ================= DARK MODE – PAYMENT CARD FIX ================= */
+
+body.dark-mode .payment-card {
+  background: linear-gradient(145deg, #020617, #0f172a) !important;
+  border: 1px solid #334155;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+}
+
+body.dark-mode .payment-card h4 {
+  color: #93c5fd !important;
+}
+
+body.dark-mode .payment-card label {
+  color: #e5e7eb !important;
+}
+
+body.dark-mode .payment-card hr {
+  background: linear-gradient(to right, transparent, #475569, transparent);
+}
+
+/* Checkbox & radio visibility */
+body.dark-mode .payment-card input[type="checkbox"],
+body.dark-mode .payment-card input[type="radio"] {
+  accent-color: #60a5fa;
+}
+
+/* QR box fix */
+body.dark-mode .qr-box {
+  background: #020617 !important;
+  border: 1px dashed #60a5fa;
+}
+
+body.dark-mode .qr-box p {
+  color: #93c5fd !important;
+}
+
+body.dark-mode .payment-card label:last-child {
+  background: #052e16 !important;
+  color: #86efac !important;
+  border: 1px solid #22c55e;
+}
+body.dark-mode .leave-card .applyLeave label {
+  color: #000 !important;
+}
+
+body.dark-mode .chat-container .bot-msg{
+  color:#000;
+}
+body.dark-mode .chat-container .agent-msg{
+  color:#000;
+}
+
+
+
+
+
+/* =========================
+   SUPERVISOR DARK MODE
+========================= */
+
+body.supervisor-dark .navbar {
+  background: linear-gradient(90deg, #1e293b, #0f172a) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+body.supervisor-dark .navbar .navbar-brand span {
+  color: #f8fafc !important;
+}
+
+
+body.supervisor-dark .navbar img {
+  border: 2px solid #f8fafc;
+}
+
+
+body.supervisor-dark .navbar .nav-link {
+  color: #e5e7eb !important;
+  font-weight: 500;
+}
+
+
+body.supervisor-dark .navbar .nav-link:hover {
+  color: #38bdf8 !important;
+  text-shadow: none;
+}
+
+
+body.supervisor-dark .theme-toggle {
+  background: #f8f9fe;
+  color: #b8bec4;
+  border: 1px solid #334155;
+}
+
+body.supervisor-dark .dashboard-container,
+body.supervisor-dark .page_background {
+  background: linear-gradient(135deg, #2e51f1, #5370f1cc, #051147) !important;
+  color: #e5e7eb;
+}
+
+body.supervisor-dark h2,
+body.supervisor-dark h3
+ {
+  color: #f8fafc !important;
+}
+body.supervisor-dark .metric-card.bg-success-subtle {
+  background: linear-gradient(135deg, #b1efd4, #28a745);
+}
+
+body.supervisor-dark .metric-card.bg-info-subtle {
+  background: linear-gradient(135deg, #bad9f1, #17a2b8);
+}
+
+body.supervisor-dark .metric-card.bg-warning-subtle {
+  background: linear-gradient(135deg, #f9e5ab, #ffc107);
+}
+
+body.supervisor-dark .metric-card.bg-primary-subtle {
+  background: linear-gradient(135deg, #ec83e4, #f4b0e1);
+}
+
+body.supervisor-dark .metric-card.bg-secondary-subtle {
+  background: linear-gradient(135deg, #eed1d1, #6c757d);
+}
+body.supervisor-dark .metric-card{
+  color:black;
+}
+
+  body.supervisor-dark  select.form-control,
+  body.supervisor-dark  input.form-control {
+    background: #f1f5f9;
+    color: #020617;
+    border: 1px solid #94a3b8;
+  }
+
+  body.supervisor-dark input::placeholder {
+    color: #64748b;
+  }
+
+body.supervisor-dark .parcel-card,body.supervisor-dark .card-list{
+background: linear-gradient(145deg, #08327f, #020303) !important;
+  color: #f1f5f9 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+body.supervisor-dark .chat-container .bot-msg{
+  color:#000;
+}
+body.supervisor-dark .chat-container .agent-msg{
+  color:#000;
+}
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,89 @@
+<div class="page_background">
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="/images/logo.jpg" alt="LiveEasy Logo" width="40" height="40" class="me-2 rounded-circle">
+        <span>LiveEasy</span>
+      </a>
+
+      <div class="collapse navbar-collapse justify-content-end">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="/dashboard">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/create-parcel">Create Parcel</a></li>
+          <li class="nav-item"><a class="nav-link" href="/view-parcel">View Parcels</a></li>
+          <li class="nav-item"><a class="nav-link" href="/agent-badge">View Performance</a></li>
+          <li class="nav-item"><a class="nav-link" href="/agent-leave">Apply Leave</a></li>
+          <li class="nav-item"><a class="nav-link" (click)="logout()">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="filter-bar">
+    <input type="text" placeholder="🔍 Search Parcel ID"
+           [(ngModel)]="searchParcelId" (input)="applyFilters()" class="search-box">
+
+    <button (click)="setStatusFilter('ALL')" [class.active]="statusFilter==='ALL'">All</button>
+    <button (click)="setStatusFilter('Picked Up')" [class.active]="statusFilter==='Picked Up'">Picked Up</button>
+    <button (click)="setStatusFilter('In Transit')" [class.active]="statusFilter==='In Transit'">In Transit</button>
+
+    <button (click)="toggleFastDelivery()" [class.active]="fastDeliveryOnly">⚡ Fast Delivery</button>
+  </div>
+
+
+  <div class="status-container">
+    <h2>📦 Parcel Status Update</h2>
+
+    <div class="parcel-cards-wrapper">
+      <div *ngFor="let parcel of filteredParcels" class="parcel-card">
+        <img src="/images/parcels.png" alt="Parcel" class="parcel-img">
+
+        <div class="parcel-info">
+          <h4>{{ parcel.parcelID }}</h4>
+
+          <div class="status-options">
+            <label>
+              <input type="radio" name="{{parcel.parcelID}}" value="Picked Up" [(ngModel)]="parcel.status"> Picked Up
+            </label>
+            <label>
+              <input type="radio" name="{{parcel.parcelID}}" value="In Transit" [(ngModel)]="parcel.status"> In Transit
+            </label>
+            <label>
+              <input type="radio" name="{{parcel.parcelID}}" value="Delivered" [(ngModel)]="parcel.status"> Delivered
+            </label>
+          </div>
+
+          <button class="ok-btn" (click)="updateStatus(parcel.parcelID, parcel.status)">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" *ngIf="showRemarksPopup">
+    <div class="modal-content">
+      <h3>Remarks & Delivery Photo</h3>
+
+      <textarea [(ngModel)]="remarksText" placeholder="Add remarks (optional)" rows="4"></textarea>
+
+      <div class="camera-section">
+        <video #video width="320" height="240" autoplay *ngIf="showCamera"></video>
+        <canvas #canvas width="320" height="240" hidden></canvas>
+
+        <img *ngIf="capturedImage" [src]="capturedImage" alt="Captured Image">
+
+        <div class="camera-buttons">
+          <button *ngIf="!capturedImage" (click)="captureImage()">Capture</button>
+          <button *ngIf="capturedImage" (click)="retakeImage()">Retake</button>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button (click)="closePopup()">Cancel</button>
+        <button (click)="submitRemarks()">Submit</button>
+      </div>
+    </div>
+  </div>
+
+</div>

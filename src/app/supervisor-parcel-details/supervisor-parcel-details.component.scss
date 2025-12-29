@@ -1,0 +1,137 @@
+
+.navbar {
+  background: linear-gradient(90deg, #0061ff, #4fa3ff) !important;
+  padding: 12px 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+  .navbar-brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    img {
+      border: 2px solid #fff;
+    }
+  }
+
+  .nav-link {
+    color: #eef1f7 !important;
+    font-weight: 500;
+    transition: 0.3s ease;
+
+    &:hover {
+      color: #ffffff !important;
+      text-shadow: 0px 0px 6px rgba(255, 255, 255, 0.8);
+    }
+  }
+}
+.page_background {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(0, 97, 255, 0.45),
+      rgba(79, 163, 255, 0.35),
+      rgba(170, 228, 249, 0.25)
+    ),
+    url("/images/detail.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+
+
+
+.full-screen-container {
+  height: calc(100vh - 80px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+
+.parcel-card {
+  max-width: 600px;
+  width: 100%;
+  background: linear-gradient(135deg, #05c3ed, #6d9beb);
+  color: #fdfdfd;
+  padding: 35px 30px;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 0 10px rgba(255, 255, 255, 0.1);
+  animation: fadeIn 0.8s ease-in-out;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.45), inset 0 0 12px rgba(255, 255, 255, 0.15);
+  }
+
+  h3 {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #fffbf7;
+    text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.4);
+  }
+}
+
+
+.parcel-list {
+  font-size: 18px;
+  line-height: 2;
+  padding-left: 25px;
+  list-style-type: decimal;
+  counter-reset: li-counter;
+
+  li {
+    margin-bottom: 10px;
+    position: relative;
+    padding-left: 12px;
+
+    &::before {
+
+      color: white;
+      font-weight: bold;
+      display: inline-block;
+      width: 1em;
+      margin-left: -1em;
+    }
+
+    b {
+      color: white;
+      font-weight: 600;
+    }
+  }
+}
+
+
+@media (max-width: 600px) {
+  .parcel-card {
+    padding: 25px 20px;
+  }
+
+  .parcel-list {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

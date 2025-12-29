@@ -1,0 +1,94 @@
+<div class="dashboard-container">
+
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="/images/logo.jpg" alt="LiveEasy Logo" width="40" height="40" class="me-2 rounded-circle" />
+        <span>LiveEasy</span>
+      </a>
+
+      <div class="collapse navbar-collapse justify-content-end">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="/agent-profile">Profile</a></li>
+          <li class="nav-item"><a class="nav-link" href="/agent-badge">View Performance</a></li>
+          <li class="nav-item"><a class="nav-link" href="/agent-leave">Apply Leave</a></li>
+
+          <li class="nav-item"><a class="nav-link" (click)="logout()">Logout</a></li>
+          <li>
+            <button class="theme-toggle" (click)="toggleTheme()">{{ isDarkMode ? '☀️' : '🌙' }}</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+
+
+
+  <div class="welcome-box">
+    <h2>Welcome, {{ agentName }} 😍</h2>
+  </div>
+
+
+  <div class="slogans">
+    <p>📦 Deliver Smiles Every Day!</p>
+    <p>🚀 Fast, Safe, and Reliable Parcels</p>
+    <p>🏆 Track Your Performance & Shine</p>
+  </div>
+
+
+  <div class="stats-section">
+    <div class="stat-card created">
+
+      <h4>Parcels Created</h4>
+      <p>{{ stats?.created }}</p>
+    </div>
+
+    <div class="stat-card delivered">
+
+      <h4>Delivered Parcels</h4>
+      <p>{{ stats?.delivered }}</p>
+    </div>
+
+    <div class="stat-card pending">
+
+      <h4>Pending Deliveries</h4>
+      <p>{{ stats?.pending }}</p>
+    </div>
+  </div>
+
+
+  <div class="button-container">
+    <a class="btn" href="/create-parcel">Create Parcel</a>
+    <a class="btn" href="/view-parcel">View Parcels</a>
+    <a class="btn" href="/update-status">Update Status</a>
+  </div>
+
+
+  <div class="extra-section">
+    <div class="card">
+      <img src="/images/reli.png" alt="Fast Delivery" class="card-img" />
+      <h5>Fast & Reliable</h5>
+      <p>Our agents ensure parcels reach customers on time, every time.</p>
+    </div>
+
+    <div class="card">
+      <img src="/images/parcel.png" alt="Manage Parcels" class="card-img" />
+      <h5>Manage Your Parcels</h5>
+      <p>Create, update, and track all parcels easily from your dashboard.</p>
+    </div>
+
+    <div class="card">
+      <img src="/images/reward.png" alt="Rewards" class="card-img" />
+      <h5>Earn Rewards</h5>
+      <p>Top-performing agents receive badges, recognition, and incentives!</p>
+    </div>
+  </div>
+  <div class="chat-section">
+    <app-agent-bot></app-agent-bot>
+  </div>
+
+</div>

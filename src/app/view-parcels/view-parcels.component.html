@@ -1,0 +1,109 @@
+<div class="page_background">
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="/images/logo.jpg" width="40" height="40" class="me-2 rounded-circle" />
+        <span>LiveEasy</span>
+      </a>
+
+      <div class="collapse navbar-collapse justify-content-end">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="/dashboard">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/create-parcel">Create Parcel</a></li>
+          <li class="nav-item"><a class="nav-link" href="/update-status">Update Status</a></li>
+          <li class="nav-item"><a class="nav-link" href="/agent-badge">View Performance</a></li>
+          <li class="nav-item"><a class="nav-link" href="/agent-leave">Apply Leave</a></li>
+          <li class="nav-item"><a class="nav-link" (click)="logout()">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <div class="container mt-5">
+    <h2 class="mb-4 text-center">📦 Parcel Details</h2>
+
+    <div *ngIf="parcels.length > 0; else noParcels">
+      <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>Parcel ID</th>
+            <th>Sender</th>
+            <th>Receiver</th>
+            <th>Sender Address</th>
+            <th>Receiver Address</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of parcels">
+            <td>{{ p.parcelID }}</td>
+            <td>{{ p.senderName }}</td>
+            <td>{{ p.receievrName }}</td>
+            <td>{{ p.senderAddress }}</td>
+            <td>{{ p.receiverAddress }}</td>
+            <td>
+              <span>
+                {{ p.status }}
+              </span>
+
+            </td>
+            <td>{{ p.date | date:'short' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #noParcels>
+      <p class="text-center mt-4">No parcels found.</p>
+    </ng-template>
+
+
+<div *ngIf="deliveryRoute.length > 0" class="mt-5">
+  <h4 class="mb-4 text-center">🚚 Optimized Delivery Journey</h4>
+
+  <div class="route-timeline">
+    <div
+      *ngFor="let r of deliveryRoute; let i = index"
+      class="route-step"
+    >
+      <!-- Step Indicator -->
+      <div class="step-indicator">
+        <span class="step-circle">
+          {{ r.step }}
+        </span>
+
+        <div
+          *ngIf="i !== deliveryRoute.length - 1"
+          class="step-line"
+        ></div>
+      </div>
+
+      <!-- Step Content -->
+      <div class="step-content">
+        <h6 class="mb-1">
+          📦 {{ r.parcelID }}
+        </h6>
+        <p class="mb-1 text-muted">
+          📍 {{ r.address }}
+        </p>
+
+        <span
+          class="badge"
+          [ngClass]="{
+            'bg-success': i === deliveryRoute.length - 1,
+            'bg-primary': i !== deliveryRoute.length - 1
+          }"
+        >
+          {{ i === deliveryRoute.length - 1 ? 'Final Stop' : 'Next Stop' }}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  </div>
+</div>

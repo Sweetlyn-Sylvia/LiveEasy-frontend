@@ -1,0 +1,81 @@
+
+<div class="page_background">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="/images/logo.jpg"
+           width="40" height="40"
+           class="me-2 rounded-circle" />
+      <span>LiveEasy</span>
+    </a>
+
+    <div class="collapse navbar-collapse justify-content-end">
+      <ul class="navbar-nav">
+         <li class="nav-item">
+          <a class="nav-link" href="/supervisor-dashboard">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/supervisor-parcels">Parcel Management</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/agent-performance">Agent Performance</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/supervisor-report">Report Generation</a>
+        </li>
+       
+
+        <li class="nav-item">
+          <a class="nav-link" (click)="logout()">Logout</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<h2>Agent Leave Requests</h2>
+<div class="filter-box">
+  <label>Select Agent:</label>
+
+  <select (change)="onAgentChange($event)">
+    <option value="">All Agents</option>
+    <option *ngFor="let agent of agents" [value]="agent.agentID">
+      {{ agent.agentName }} ({{ agent.agentID }})
+    </option>
+  </select>
+</div>
+
+<table border="1">
+  <tr>
+    <th>Agent ID</th>
+    <th>Agent Name</th>
+    <th>Date</th>
+    <th>Reason</th>
+    <th>Status</th>
+    <th>Action</th>
+  </tr>
+
+  <tr *ngFor="let l of leaves">
+    <td>{{ l.agentID }}</td>
+    <td>{{ l.agentName }}</td>
+    <td>{{ l.leaveDate | date }}</td>
+    <td>{{ l.reason }}</td>
+    <td>{{ l.status }}</td>
+    <td class="leave">
+  <button class="approve-btn"
+          (click)="updateStatus(l.leaveID, 'Approved')"
+          [disabled]="l.status !== 'Pending'">
+    Approve
+  </button>
+
+  <button class="reject-btn"
+          (click)="updateStatus(l.leaveID, 'Rejected')"
+          [disabled]="l.status !== 'Pending'">
+    Reject
+  </button>
+</td>
+
+  </tr>
+</table>
+</div>
+

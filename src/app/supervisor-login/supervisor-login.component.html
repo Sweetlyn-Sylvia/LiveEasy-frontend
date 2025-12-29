@@ -1,0 +1,72 @@
+<div class="page_background">
+
+ 
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="/images/logo.jpg"
+             width="40"
+             height="40"
+             class="me-2 rounded-circle" />
+        <span>LiveEasy</span>
+      </a>
+
+      <div class="collapse navbar-collapse justify-content-end">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="/">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/login">Agent Portal</a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </nav>
+
+
+  <div class="login-wrapper">
+
+
+    <div class="login-form">
+      <form class="form" (ngSubmit)="onLogin()" #supervisorForm="ngForm">
+
+        <p class="title">Supervisor Login</p>
+        <p class="message">Sign in to manage agents and reports</p>
+
+        <label>
+          <input
+            class="input"
+            type="text"
+            name="SupervisorID"
+            [(ngModel)]="supervisor.SupervisorID"
+            required />
+          <span>Supervisor ID</span>
+        </label>
+
+        <label>
+          <input
+            class="input"
+            type="password"
+            name="password"
+            [(ngModel)]="supervisor.Password"
+            required />
+          <span>Password</span>
+        </label>
+
+        <button class="submit" type="submit">
+          Login
+        </button>
+
+      </form>
+    </div>
+
+
+    <div class="login-image">
+      <img src="/images/supervisor.png" alt="Supervisor Login" />
+    </div>
+
+  </div>
+</div>
